@@ -1,5 +1,6 @@
 package org.pi.Controllers;
 
+<<<<<<< HEAD
 import io.javalin.http.Context;
 import org.pi.Models.Rol;
 import org.pi.Services.RolService;
@@ -8,6 +9,14 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+=======
+
+import io.javalin.http.Context;
+import org.pi.Models.Rol;
+import org.pi.Services.RolService;
+import java.sql.SQLException;
+import java.util.List;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
 public class RolController {
     private final RolService rolService;
@@ -16,6 +25,7 @@ public class RolController {
         this.rolService = rolService;
     }
 
+<<<<<<< HEAD
     public void getAll(Context ctx) {
         try {
             List<Rol> roles = rolService.findAll();
@@ -125,3 +135,42 @@ public class RolController {
         ctx.status(statusCode).json(response);
     }
 }
+=======
+
+    public void findAll(Context ctx) {
+        try {
+            List<Rol> roles = rolService.findAllRol();
+            ctx.status(200).json(roles);
+        } catch (SQLException e) {
+            ctx.status(404).result("No se pudieron obtener los roles: " + e.getMessage());
+        }
+    }
+
+
+    public void findById(Context ctx) {
+        try {
+            int id = Integer.parseInt(ctx.pathParam("id"));
+            Rol rol = rolService.findRol(id);
+            ctx.status(200).json(rol);
+        } catch (NumberFormatException e) {
+            ctx.status(400).result("El ID del rol debe ser un número válido");
+        } catch (SQLException e) {
+            ctx.status(404).result("No se encontró el rol: " + e.getMessage());
+        }
+    }
+
+
+    public void saveRol(Context ctx) {
+        try {
+            Rol rol = ctx.bodyAsClass(Rol.class);
+            rolService.saveRol(rol);
+            ctx.status(201).result("Rol creado exitosamente");
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result("Datos inválidos: " + e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al guardar el rol: " + e.getMessage());
+        }
+    }
+}
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8

@@ -3,6 +3,7 @@ package org.pi.Models;
 public class Pregunta {
     private int idPregunta;
     private String pregunta;
+<<<<<<< HEAD
     private String tipoRespuesta;
     private String opciones; // Se almacenará como JSON String
     private boolean obligatoria;
@@ -11,6 +12,29 @@ public class Pregunta {
     private Integer idServicio;
 
     // Constructores, getters y setters
+=======
+    private String respuesta;
+    private int idFormulario;
+
+    public Pregunta() {
+    }
+
+    public Pregunta(String pregunta) {
+        this.pregunta = pregunta;
+    }
+    public Pregunta(int idPregunta, String pregunta) {
+        this.idPregunta = idPregunta;
+        this.pregunta = pregunta;
+    }
+
+
+    public Pregunta(int idPregunta, String pregunta, String respuesta, int idFormulario) {
+        this.idPregunta = idPregunta;
+        this.pregunta = pregunta;
+        this.respuesta = respuesta;
+        this.idFormulario = idFormulario;
+    }
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public int getIdPregunta() {
         return idPregunta;
@@ -28,6 +52,7 @@ public class Pregunta {
         this.pregunta = pregunta;
     }
 
+<<<<<<< HEAD
     public String getTipoRespuesta() {
         return tipoRespuesta;
     }
@@ -74,5 +99,21 @@ public class Pregunta {
 
     public void setIdServicio(Integer idServicio) {
         this.idServicio = idServicio;
+=======
+    public String getRespuesta() {
+        return respuesta;
+    }
+
+    public void setRespuesta(String respuesta) {
+        this.respuesta = respuesta;
+    }
+
+    public int getIdFormulario() {
+        return idFormulario;
+    }
+
+    public void setIdFormulario(int idFormulario) {
+        this.idFormulario = idFormulario;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     }
 }

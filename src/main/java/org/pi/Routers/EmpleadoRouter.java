@@ -1,6 +1,7 @@
 package org.pi.Routers;
 
 import io.javalin.Javalin;
+<<<<<<< HEAD
 import org.pi.Config.IRouter;
 import org.pi.Controllers.EmpleadoController;
 
@@ -20,3 +21,20 @@ public class EmpleadoRouter implements IRouter {
         app.delete("/api/empleados/{id}", empleadoController::delete);
     }
 }
+=======
+import org.pi.Controllers.EmpleadoController;
+
+public class EmpleadoRouter {
+    private final EmpleadoController empleadoController;
+
+    public EmpleadoRouter(EmpleadoController empleadoController) {
+        this.empleadoController = empleadoController;
+    }
+
+    public void register(Javalin app){
+        app.get("/empleados/rol/{id}",empleadoController::findAll);
+        app.get("/empleados/{id}",empleadoController::findById);
+}
+}
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8

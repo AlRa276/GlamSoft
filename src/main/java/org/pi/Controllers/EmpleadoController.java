@@ -3,6 +3,7 @@ package org.pi.Controllers;
 import io.javalin.http.Context;
 import org.pi.Models.Empleado;
 import org.pi.Services.EmpleadoService;
+<<<<<<< HEAD
 import com.password4j.Password;
 
 import java.sql.SQLException;
@@ -14,11 +15,20 @@ import java.util.regex.Pattern;
 public class EmpleadoController {
     private final EmpleadoService empleadoService;
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$");
+=======
+
+import java.sql.SQLException;
+import java.util.List;
+
+public class EmpleadoController {
+    private final EmpleadoService empleadoService;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public EmpleadoController(EmpleadoService empleadoService) {
         this.empleadoService = empleadoService;
     }
 
+<<<<<<< HEAD
     public void getAll(Context ctx) {
         try {
             List<Empleado> empleados = empleadoService.getAll();
@@ -206,4 +216,37 @@ public class EmpleadoController {
         }
     }
 
+=======
+
+    public void findAll(Context ctx) {
+        
+
+        try {
+            int idRol = Integer.parseInt(ctx.pathParam("id"));
+            List<Empleado> empleados = empleadoService.findAll(idRol);
+            if (empleados == null || empleados.isEmpty()) {
+                ctx.status(204).result("No se encontraron empleados");
+                return;
+            }else{
+            ctx.status(200).json(empleados);
+        }
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result("id invalido" + e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al obtener empleados: " + e.getMessage());
+        }
+    }
+
+    public void findById(Context ctx) {
+        try {
+            int id = Integer.parseInt(ctx.pathParam("id"));
+            Empleado empleado = empleadoService.findById(id);
+            ctx.status(200).json(empleado);
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al obtener el empleado: " + e.getMessage());
+        }
+    }
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

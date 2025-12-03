@@ -3,8 +3,11 @@ package org.pi.Models;
 public class Categoria {
     private int idCategoria;
     private String nombreCategoria;
+<<<<<<< HEAD
     private String descripcion;
     private boolean activo;
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public Categoria() {
     }
@@ -12,12 +15,17 @@ public class Categoria {
     public Categoria(String nombreCategoria) {
         this.nombreCategoria = nombreCategoria;
     }
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public Categoria(int idCategoria, String nombreCategoria) {
         this.idCategoria = idCategoria;
         this.nombreCategoria = nombreCategoria;
     }
 
+<<<<<<< HEAD
     public Categoria(String nombreCategoria, String descripcion, boolean activo) {
         this.nombreCategoria = nombreCategoria;
         this.descripcion = descripcion;
@@ -31,6 +39,8 @@ public class Categoria {
         this.activo = activo;
     }
 
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public int getIdCategoria() {
         return idCategoria;
     }
@@ -46,6 +56,7 @@ public class Categoria {
     public void setNombreCategoria(String nombreCategoria) {
         this.nombreCategoria = nombreCategoria;
     }
+<<<<<<< HEAD
 
     public String getDescripcion() {
         return descripcion;
@@ -62,4 +73,6 @@ public class Categoria {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

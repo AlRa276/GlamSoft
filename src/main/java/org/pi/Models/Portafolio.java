@@ -1,5 +1,6 @@
 package org.pi.Models;
 
+<<<<<<< HEAD
 import java.time.LocalDateTime;
 
 public class Portafolio {
@@ -12,10 +13,23 @@ public class Portafolio {
     private Integer idCategoria;
     private boolean destacado;
 
+=======
+public class Portafolio {
+    private int idImagen;
+    private String imageURL;
+    private String nombreImagen;
+
+    public Portafolio(int idImagen, String imageURL, String nombreImagen) {
+        this.idImagen = idImagen;
+        this.imageURL = imageURL;
+        this.nombreImagen = nombreImagen;
+    }
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public Portafolio() {
     }
 
+<<<<<<< HEAD
     public Portafolio(int idImagen, String titulo, String url, String descripcion, LocalDateTime fechaSubida, int idEstilista) {
         this.idImagen = idImagen;
         this.titulo = titulo;
@@ -23,6 +37,26 @@ public class Portafolio {
         this.descripcion = descripcion;
         this.fechaSubida = fechaSubida;
         this.idEstilista = idEstilista;
+=======
+    public Portafolio(String imageURL) {
+        this.imageURL = imageURL;
+    }
+
+    public String getImageURL() {
+        return imageURL;
+    }
+
+    public void setImageURL(String imageURL) {
+        this.imageURL = imageURL;
+    }
+
+    public String getNombreImagen() {
+        return nombreImagen;
+    }
+
+    public void setNombreImagen(String nombreImagen) {
+        this.nombreImagen = nombreImagen;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     }
 
     public int getIdImagen() {
@@ -32,6 +66,7 @@ public class Portafolio {
     public void setIdImagen(int idImagen) {
         this.idImagen = idImagen;
     }
+<<<<<<< HEAD
 
     public String getTitulo() {
         return titulo;
@@ -88,4 +123,6 @@ public class Portafolio {
     public void setDestacado(boolean destacado) {
         this.destacado = destacado;
     }
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

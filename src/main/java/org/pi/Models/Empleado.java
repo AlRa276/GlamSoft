@@ -1,6 +1,7 @@
 package org.pi.Models;
 
 public class Empleado extends Usuario {
+<<<<<<< HEAD
     private int idEmpleado;
     private String puesto;
     private String imagenPerfil;
@@ -18,6 +19,42 @@ public class Empleado extends Usuario {
     }
 
     // Getters y Setters para los campos específicos de Empleado
+=======
+    private String nombre;
+    private String telefono;
+    private int idEmpleado;
+    private String imagenPerfil;
+
+    public Empleado() {
+    }
+
+
+    public Empleado(int idUsuario, String email, String password, int idRol, String nombre, String telefono, int idEmpleado, String imagenPerfil) {
+        super(idUsuario, email, password, idRol);
+        this.nombre = nombre;
+        this.telefono = telefono;
+        this.idEmpleado = idEmpleado;
+        
+        this.imagenPerfil = imagenPerfil;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public int getIdEmpleado() {
         return idEmpleado;
     }
@@ -26,6 +63,7 @@ public class Empleado extends Usuario {
         this.idEmpleado = idEmpleado;
     }
 
+<<<<<<< HEAD
     public String getPuesto() {
         return puesto;
     }
@@ -34,6 +72,8 @@ public class Empleado extends Usuario {
         this.puesto = puesto;
     }
 
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public String getImagenPerfil() {
         return imagenPerfil;
     }
@@ -41,4 +81,9 @@ public class Empleado extends Usuario {
     public void setImagenPerfil(String imagenPerfil) {
         this.imagenPerfil = imagenPerfil;
     }
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

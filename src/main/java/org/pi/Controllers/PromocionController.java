@@ -1,4 +1,5 @@
 package org.pi.Controllers;
+<<<<<<< HEAD
 
 import io.javalin.http.Context;
 import org.pi.Models.Promocion;
@@ -10,6 +11,15 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+=======
+import io.javalin.http.Context;
+import org.pi.Models.Promocion;
+import org.pi.Models.Servicio;
+import org.pi.Services.PromocionService;
+
+import java.sql.SQLException;
+import java.util.List;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
 public class PromocionController {
     private final PromocionService promocionService;
@@ -18,6 +28,7 @@ public class PromocionController {
         this.promocionService = promocionService;
     }
 
+<<<<<<< HEAD
     public void getAll(Context ctx) {
         try {
             List<PromocionDTO> promociones = promocionService.findAll();
@@ -157,4 +168,94 @@ public class PromocionController {
         response.put("message", message);
         ctx.status(statusCode).json(response);
     }
+=======
+
+    public void findAll(Context ctx) {
+        try {
+            List<Promocion> promociones = promocionService.findAll();
+            ctx.status(200).json(promociones);
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al obtener promociones: " + e.getMessage());
+        }
+    }
+
+
+    public void findById(Context ctx) {
+        try {
+            int id = Integer.parseInt(ctx.pathParam("id"));
+            Promocion promocion = promocionService.findById(id);
+            ctx.status(200).json(promocion);
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al buscar la promoción: " + e.getMessage());
+        }
+    }
+
+
+    public void savePromocion(Context ctx) {
+        try {
+            Promocion promocion = ctx.bodyAsClass(Promocion.class);
+            int idGenerado = promocionService.save(promocion);
+            ctx.status(201).result("Promoción creada con ID: " + idGenerado);
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al crear la promoción: " + e.getMessage());
+        }
+    }
+
+
+    public void updatePromocion(Context ctx) {
+        try {
+            int id = Integer.parseInt(ctx.pathParam("id"));
+            Promocion promocion = ctx.bodyAsClass(Promocion.class);
+            promocion.setIdPromocion(id);
+            promocionService.update(promocion);
+            ctx.status(200).result("Promoción actualizada correctamente");
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al actualizar promoción: " + e.getMessage());
+        }
+    }
+
+    public void deletePromocion(Context ctx) {
+        try {
+            int id = Integer.parseInt(ctx.pathParam("id"));
+            promocionService.delete(id);
+            ctx.status(200).result("Promoción eliminada correctamente");
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al eliminar la promoción: " + e.getMessage());
+        }
+    }
+
+
+    public void getServicios(Context ctx) {
+        try {
+            int idPromocion = Integer.parseInt(ctx.pathParam("id"));
+            List<Servicio> servicios = promocionService.findServicios(idPromocion);
+            ctx.status(200).json(servicios);
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al obtener servicios: " + e.getMessage());
+        }
+    }
+
+
+    public void saveServicio(Context ctx) {
+        try {
+            Promocion relacion = ctx.bodyAsClass(Promocion.class);
+            promocionService.saveServicio(relacion);
+            ctx.status(201).result("Servicio asignado correctamente a la promoción");
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result(e.getMessage());
+        } catch (SQLException e) {
+            ctx.status(500).result("Error al asignar servicio: " + e.getMessage());
+        }
+    }
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

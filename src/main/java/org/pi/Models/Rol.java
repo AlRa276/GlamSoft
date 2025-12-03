@@ -3,8 +3,11 @@ package org.pi.Models;
 public class Rol {
     private int idRol;
     private String nombreRol;
+<<<<<<< HEAD
     private String descripcion;
     private boolean activo;
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public Rol() {
     }
@@ -14,6 +17,7 @@ public class Rol {
         this.nombreRol = nombreRol;
     }
 
+<<<<<<< HEAD
     public Rol(int idRol, String nombreRol, String descripcion, boolean activo) {
         this.idRol = idRol;
         this.nombreRol = nombreRol;
@@ -21,6 +25,8 @@ public class Rol {
         this.activo = activo;
     }
 
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public int getIdRol() {
         return idRol;
     }
@@ -36,6 +42,7 @@ public class Rol {
     public void setNombreRol(String nombreRol) {
         this.nombreRol = nombreRol;
     }
+<<<<<<< HEAD
 
     public String getDescripcion() {
         return descripcion;
@@ -52,4 +59,6 @@ public class Rol {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

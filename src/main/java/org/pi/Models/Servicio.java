@@ -8,8 +8,12 @@ public class Servicio {
     private double precio;
     private String descripcion;
     private int idCategoria;
+<<<<<<< HEAD
     private Integer idFormulario; // Cambiado a Integer para permitir nulos
     private boolean activo;
+=======
+    private int idFormulario;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public Servicio() {
     }
@@ -27,7 +31,11 @@ public class Servicio {
     }
 
     public Servicio(int idServicio, String imagenURL,
+<<<<<<< HEAD
                     String nombreServicio, int duracionMinutos, double precio, String descripcion, int idCategoria, Integer idFormulario, boolean activo) {
+=======
+                    String nombreServicio, int duracionMinutos, double precio, String descripcion, int idCategoria, int idFormulario) {
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
         this.idServicio = idServicio;
         this.imagenURL = imagenURL;
         this.nombreServicio = nombreServicio;
@@ -36,7 +44,10 @@ public class Servicio {
         this.descripcion = descripcion;
         this.idCategoria = idCategoria;
         this.idFormulario = idFormulario;
+<<<<<<< HEAD
         this.activo = activo;
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     }
 
     public Servicio(int idServicio, String nombreServicio, String descripcion) {
@@ -107,6 +118,7 @@ public class Servicio {
         this.idCategoria = idCategoria;
     }
 
+<<<<<<< HEAD
     public Integer getIdFormulario() {
         return idFormulario;
     }
@@ -123,3 +135,13 @@ public class Servicio {
         this.activo = activo;
     }
 }
+=======
+    public int getIdFormulario() {
+        return idFormulario;
+    }
+
+    public void setIdFormulario(int idFormulario) {
+        this.idFormulario = idFormulario;
+    }
+}
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8

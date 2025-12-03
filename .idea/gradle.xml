@@ -5,7 +5,11 @@
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
+<<<<<<< HEAD
         <option name="gradleJvm" value="18" />
+=======
+        <option name="gradleHome" value="" />
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
@@ -13,6 +17,9 @@
         </option>
       </GradleProjectSettings>
     </option>
+<<<<<<< HEAD
     <option name="parallelModelFetch" value="true" />
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
   </component>
 </project>

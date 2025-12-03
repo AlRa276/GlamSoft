@@ -1,4 +1,5 @@
 package org.pi;
+<<<<<<< HEAD
 
 import io.javalin.Javalin;
 import io.javalin.http.NotFoundResponse;
@@ -78,5 +79,59 @@ public class Main {
             System.err.println("Ocurrió un error crítico durante el inicio de la aplicación:");
             e.printStackTrace();
         }
+=======
+import io.javalin.Javalin;
+import org.pi.Config.configModule;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import io.javalin.json.JavalinJackson;
+public class Main {
+   
+    public static void main(String[] args) {
+       ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+
+        Javalin app = Javalin.create(config -> {
+
+            config.jsonMapper(new JavalinJackson(mapper, false));
+            
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(rule -> {
+                    rule.reflectClientOrigin = true;
+                    rule.allowCredentials = true;
+                });
+            });
+
+        });
+
+        // Registrar rutas ANTES de iniciar el servidor
+        configModule.initCategoriaRouter().register(app);
+        configModule.initCitaRouter().register(app);
+        configModule.initComentarioRouter().register(app);
+        configModule.initUsuarioRouter().register(app);
+        configModule.initEmpleadoRouter().register(app);
+        configModule.initEstilistaRouter().register(app);
+        configModule.initFormularioRouter().register(app);
+        configModule.initHorarioRouter().register(app);
+        configModule.initPortafolioRouter().register(app);
+        configModule.initPreguntaRouter().register(app);
+        configModule.initPromocionRouter().register(app);
+        configModule.initRolRouter().register(app);
+        configModule.initServicioRouter().register(app);
+        configModule.initValoracionRouter().register(app);
+
+        // Ahora sí iniciar
+        app.start(7001);
+
+        app.events(event -> {
+            event.serverStartFailed(() -> {});
+            event.serverStarted(() -> {
+                app.jettyServer().server().getConnectors()[0]
+                        .getConnectionFactories()
+                        .removeIf(cf -> cf.getProtocol().startsWith("h2"));
+            });
+        });
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     }
 }

@@ -1,11 +1,17 @@
 package org.pi.Models;
 
+<<<<<<< HEAD
 import java.math.BigDecimal;
 
 public class Valoracion {
     private int idValoracion;
     private BigDecimal puntuacion;
     private String comentario;
+=======
+public class Valoracion {
+    private int idValoracion;
+    private double puntuacion;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     private int idCita;
     private int  idCliente;
     private int idServicio;
@@ -13,10 +19,16 @@ public class Valoracion {
     public Valoracion() {
     }
 
+<<<<<<< HEAD
     public Valoracion(int idValoracion, BigDecimal puntuacion, String comentario, int idCita, int idCliente, int idServicio) {
         this.idValoracion = idValoracion;
         this.puntuacion = puntuacion;
         this.comentario = comentario;
+=======
+    public Valoracion(int idValoracion, double puntuacion, int idCita, int idCliente, int idServicio) {
+        this.idValoracion = idValoracion;
+        this.puntuacion = puntuacion;
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
         this.idCita = idCita;
         this.idCliente = idCliente;
         this.idServicio = idServicio;
@@ -30,6 +42,7 @@ public class Valoracion {
         this.idValoracion = idValoracion;
     }
 
+<<<<<<< HEAD
     public BigDecimal getPuntuacion() {
         return puntuacion;
     }
@@ -46,6 +59,16 @@ public class Valoracion {
         this.comentario = comentario;
     }
 
+=======
+    public double getPuntuacion() {
+        return puntuacion;
+    }
+
+    public void setPuntuacion(double puntuacion) {
+        this.puntuacion = puntuacion;
+    }
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public int getIdCita() {
         return idCita;
     }

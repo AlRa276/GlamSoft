@@ -2,6 +2,7 @@ package org.pi.Models;
 
 public class Usuario {
     private int idUsuario;
+<<<<<<< HEAD
     private String nombre;
     private String email;
     private String telefono;
@@ -23,6 +24,37 @@ public class Usuario {
     }
 
     // Getters y Setters
+=======
+    private String email;
+    private String password;
+    private int idRol;
+
+    public Usuario() {
+    }
+
+    public Usuario(String email) {
+        this.email = email;
+    }
+
+    public Usuario(String email, String password) {
+
+        this.email = email;
+        this.password = password;
+    }
+
+    public Usuario(int idRol, String email) {
+        this.idRol = idRol;
+        this.email = email;
+    }
+
+    public Usuario(int idUsuario, String email, String password, int idRol) {
+        this.idUsuario = idUsuario;
+        this.email = email;
+        this.password = password;
+        this.idRol = idRol;
+    }
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public int getIdUsuario() {
         return idUsuario;
     }
@@ -31,6 +63,7 @@ public class Usuario {
         this.idUsuario = idUsuario;
     }
 
+<<<<<<< HEAD
     public String getNombre() {
         return nombre;
     }
@@ -39,6 +72,8 @@ public class Usuario {
         this.nombre = nombre;
     }
 
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public String getEmail() {
         return email;
     }
@@ -47,6 +82,7 @@ public class Usuario {
         this.email = email;
     }
 
+<<<<<<< HEAD
     public String getTelefono() {
         return telefono;
     }
@@ -55,6 +91,8 @@ public class Usuario {
         this.telefono = telefono;
     }
 
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public String getPassword() {
         return password;
     }
@@ -70,6 +108,7 @@ public class Usuario {
     public void setIdRol(int idRol) {
         this.idRol = idRol;
     }
+<<<<<<< HEAD
 
     public boolean isActivo() {
         return activo;
@@ -79,3 +118,7 @@ public class Usuario {
         this.activo = activo;
     }
 }
+=======
+}
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8

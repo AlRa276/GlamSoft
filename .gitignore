@@ -40,7 +40,11 @@ bin/
 .vscode/
 
 ### Mac OS ###
+<<<<<<< HEAD
 .DS_Store
 
 # Environment variables
 /.env
+=======
+.DS_Store
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8

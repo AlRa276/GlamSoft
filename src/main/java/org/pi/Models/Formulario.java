@@ -3,8 +3,11 @@ package org.pi.Models;
 public class Formulario {
     private int idFormulario;
     private String nombreFormulario;
+<<<<<<< HEAD
     private String descripcion;
     private boolean activo;
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 
     public Formulario() {
     }
@@ -14,6 +17,7 @@ public class Formulario {
         this.nombreFormulario = nombreFormulario;
     }
 
+<<<<<<< HEAD
     public Formulario(int idFormulario, String nombreFormulario, String descripcion, boolean activo) {
         this.idFormulario = idFormulario;
         this.nombreFormulario = nombreFormulario;
@@ -21,6 +25,8 @@ public class Formulario {
         this.activo = activo;
     }
 
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
     public int getIdFormulario() {
         return idFormulario;
     }
@@ -36,6 +42,7 @@ public class Formulario {
     public void setNombreFormulario(String nombreFormulario) {
         this.nombreFormulario = nombreFormulario;
     }
+<<<<<<< HEAD
 
     public String getDescripcion() {
         return descripcion;
@@ -52,4 +59,6 @@ public class Formulario {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
+=======
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 }

@@ -1,10 +1,21 @@
 package org.pi.Services;
+<<<<<<< HEAD
 
 import org.pi.Models.Empleado;
 import org.pi.Repositories.EmpleadoRepository;
 import java.sql.SQLException;
 import java.util.List;
 
+=======
+import org.pi.Models.Empleado;
+import org.pi.Repositories.EmpleadoRepository;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import java.util.NoSuchElementException;
+
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
 public class EmpleadoService {
     private final EmpleadoRepository empleadoRepository;
 
@@ -12,6 +23,7 @@ public class EmpleadoService {
         this.empleadoRepository = empleadoRepository;
     }
 
+<<<<<<< HEAD
     // ✅ Obtener todos los empleados
     public List<Empleado> getAll() throws SQLException {
         return empleadoRepository.findAll();
@@ -46,3 +58,30 @@ public class EmpleadoService {
     }
 
 }
+=======
+    public List<Empleado> findAll(int idRol) throws SQLException {
+        if (idRol <= 0) {
+            throw new IllegalArgumentException("El id del rol debe ser mayor a cero");
+        }
+        return empleadoRepository.findAll(idRol);
+    }
+
+
+    public Empleado findById(int id) throws SQLException {
+        if (id <= 0) {
+            throw new IllegalArgumentException("El id del empleado debe ser mayor a cero");
+        }
+        Empleado empleado = empleadoRepository.findById(id);
+        if (empleado == null) {
+            throw new NoSuchElementException("No se encontró el empleado con el id: " + id);
+        }
+        return empleado;
+    }
+
+
+
+
+   
+
+}
+>>>>>>> d0907dd023d36bbc15687e9008df263cf20d01b8
